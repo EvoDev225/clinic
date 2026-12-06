@@ -38,5 +38,8 @@ Contrôles faits : 360, 390, 768 et 1440 px sans défilement horizontal, aucune 
 `node outils/capture.mjs http://localhost:4392 "clinique/captures/brut" outils/vues-clinique.json` (serveur lancé avant, depuis le dossier `10 SITES INTERNET`).
 Les 7 captures du programme + 7 extras sont dans `captures/brut/`.
 
+TikTok (carrousel, pas de vidéo pour ce site) : 6 images 1080×1920 dans `captures/tiktok/`, textes dans `textes/description-tiktok-ordi.md`.
+Refaire : `CARROUSEL=1 node outils/laptop-video.mjs clinique/textes/video-tiktok.json`.
+
 Crédits photos : `site/CREDITS.md`.
 # clinic

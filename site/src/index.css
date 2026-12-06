@@ -1,0 +1,261 @@
+@import 'tailwindcss';
+
+/* Valeurs par défaut — écrasées au démarrage par config.couleurs */
+:root {
+  --c-marine: #0b1a36;
+  --c-bleu: #87a8fa;
+  --c-ciel: #d3e2ff;
+  --c-glace: #f2f6ff;
+  --c-blanc: #ffffff;
+  --c-menthe: #62d49e;
+  --c-vif: #2d5be3;
+  --c-ardoise: #4c5a74;
+  --cadre: 10px; /* espace entre les panneaux, comme un cadre */
+  --rayon: 22px;
+}
+@media (min-width: 768px) {
+  :root {
+    --cadre: 12px;
+    --rayon: 28px;
+  }
+}
+
+@theme {
+  --color-marine: var(--c-marine);
+  --color-bleu: var(--c-bleu);
+  --color-ciel: var(--c-ciel);
+  --color-glace: var(--c-glace);
+  --color-blanc: var(--c-blanc);
+  --color-menthe: var(--c-menthe);
+  --color-vif: var(--c-vif);
+  --color-ardoise: var(--c-ardoise);
+
+  --font-sans: 'Figtree', 'Segoe UI', Arial, sans-serif;
+  --font-titre: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--c-marine);
+    color: var(--c-marine);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--c-bleu);
+    color: var(--c-marine);
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-vif);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Grands titres : condensés, capitales, serrés — la signature du style */
+  .t-titre {
+    font-family: var(--font-titre);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+  }
+  .t-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cadre {
+    padding-inline: var(--cadre);
+  }
+  .panneau {
+    border-radius: var(--rayon);
+    overflow: clip; /* « clip » et non « hidden » : laisse fonctionner position: sticky */
+  }
+
+  /* Bouton plein marine */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 14px;
+    padding: 15px 22px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-marine {
+    background: var(--c-marine);
+    color: var(--c-blanc);
+  }
+  .btn-marine:hover {
+    background: var(--c-vif);
+  }
+  .btn-blanc {
+    background: var(--c-blanc);
+    color: var(--c-marine);
+  }
+  .btn-blanc:hover {
+    background: var(--c-ciel);
+  }
+  .btn-bleu {
+    background: var(--c-bleu);
+    color: var(--c-marine);
+  }
+  .btn-bleu:hover {
+    background: var(--c-blanc);
+  }
+
+  /* Carré marine avec flèche, coin bas-droit des cartes */
+  .carre-fleche {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 10px;
+    background: var(--c-marine);
+    color: var(--c-blanc);
+    transition: background-color 0.25s ease, transform 0.35s ease;
+  }
+  .group:hover .carre-fleche {
+    background: var(--c-vif);
+    transform: rotate(45deg);
+  }
+
+  /* Pastilles de choix (spécialité, centre, jour, heure, onglets) */
+  .pastille {
+    border: 1.5px solid #dbe3f3;
+    background: var(--c-blanc);
+    color: var(--c-marine);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .pastille:hover:not(:disabled) {
+    border-color: var(--c-marine);
+  }
+  .pastille[aria-pressed='true'] {
+    background: var(--c-marine);
+    border-color: var(--c-marine);
+    color: var(--c-blanc);
+  }
+  .pastille:disabled {
+    color: #a3adc0;
+    background: var(--c-glace);
+    border-color: transparent;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  .champ {
+    width: 100%;
+    background: var(--c-blanc);
+    border: 1.5px solid #dbe3f3;
+    border-radius: 12px;
+    padding: 13px 14px;
+    color: var(--c-marine);
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+  }
+  .champ:focus {
+    outline: none;
+    border-color: var(--c-vif);
+  }
+  .champ::placeholder {
+    color: #8792a8;
+  }
+
+  .sans-barre {
+    scrollbar-width: none;
+  }
+  .sans-barre::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Grain très léger sur les panneaux colorés */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Point vert qui « respire » (urgences, ouvert) */
+@keyframes pouls {
+  0% {
+    box-shadow: 0 0 0 0 rgb(98 212 158 / 0.7);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 9px rgb(98 212 158 / 0);
+  }
+}
+.pouls {
+  animation: pouls 1.8s ease-out infinite;
+}
+
+/* Bande de photos qui défile en continu */
+@keyframes defile {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.defile {
+  animation: defile 48s linear infinite;
+}
+.defile:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

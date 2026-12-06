@@ -1,0 +1,99 @@
+{
+  "url": "http://localhost:4392",
+  "demo": "Site de démonstration · entreprise fictive",
+  "laptop": {
+    "out": "../videos/tiktok-site8-clinique-ordi.mp4",
+    "duration": 60,
+    "timing": {
+      "hookEnd": 5.0,
+      "scrollEnd": 51.5,
+      "offer": 52.1,
+      "cta": 56.0
+    },
+    "hook": [
+      "Tu crois qu'une clinique",
+      "peut avoir un site pareil ?"
+    ],
+    "thumb": {
+      "out": "../videos/miniature-site8-clinique-ordi.png",
+      "at": 5.5,
+      "lines": [
+        "Ton site",
+        "de clinique",
+        "en 5 jours"
+      ]
+    },
+    "offer": {
+      "kicker": "L'offre",
+      "big": [
+        "Prêt en",
+        "5 jours"
+      ],
+      "points": [
+        "Version ordinateur + téléphone",
+        "Rendez-vous en 1 message",
+        "Tes services, tes photos, ton nom"
+      ],
+      "note": "Infos en commentaire"
+    },
+    "cta": {
+      "big": [
+        "Écris",
+        "« SITE »"
+      ],
+      "sub": "en commentaire",
+      "pill": "Je te réponds en privé",
+      "icon": "comment"
+    },
+    "slides": [
+      {
+        "out": "../captures/tiktok/ordi-01-accueil.png",
+        "at": 5.5,
+        "lines": [
+          "Ton site",
+          "de clinique",
+          "en 5 jours"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-02-examens.png",
+        "at": 14.9,
+        "lines": [
+          "Tes examens",
+          "en vitrine"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-03-rendez-vous.png",
+        "at": 22.4,
+        "lines": [
+          "Le rendez-vous",
+          "en 5 étapes"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-04-centres.png",
+        "at": 30.1,
+        "lines": [
+          "Tous tes centres",
+          "au même endroit"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-05-avis.png",
+        "at": 35.8,
+        "lines": [
+          "Tes patients",
+          "en parlent"
+        ]
+      },
+      {
+        "out": "../captures/tiktok/ordi-06-contact.png",
+        "at": 58.5,
+        "lines": [
+          " "
+        ]
+      }
+    ]
+  }
+}
